@@ -12,7 +12,7 @@ Others are kind of "fuzzy". We are talking about ctags here. It doesn't try to f
 
 Since Citre is built on ctags, we want to find out the strengths of ctags over "intelligent" tools, and let Citre give full play to them.
 
-First we have some obvious ones. Since ctags doesn't run a daemon and consistently parse/compile your code, it's much more energy saving and usable for large projects. The fact that ctags doesn't understand the AST can also become useful sometimes, e.g. it's far more tolerant to syntax errors, so it's likely to work on files that's being edited. Another example is you may want to jump into an `#if 0` or `#if DEBUG` block in some C code. A tool that understands the syntax would just jump over them.
+First we have some obvious ones. Since ctags doesn't run a daemon and consistently parse/compile your code, it's much more energy saving and usable for large projects. The fact that ctags doesn't understand the AST can also become useful sometimes, e.g. it's far more tolerant to syntax errors, so it's likely to work on files that's being edited. Another example is you may want to jump into an `#if 0` or `#if DEBUG` block in some C code. A tool that understands the syntax would just ignore them.
 
 But from the perspective of Citre, we are looking for something more fundamental or essential, that decides what should a frontend of a ctags works, and how people should use it. The result of my investigation on this is: ctags is hackable, and ctags works for multi-language projects.
 
