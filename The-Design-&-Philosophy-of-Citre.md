@@ -18,7 +18,7 @@ But from the perspective of Citre, we are looking for something more fundamental
 
 ## Ctags is hackable
 
-Ctags could be easily extended, to tag definitions in DSL code. One way of doing this is through regex. A "real world" example is in `ctags/Tmain/nested-subparsers.d/event.ctags`:
+Ctags could be easily extended to tag definitions in DSL code. One way of doing this is through regex. A "real world" example is in `ctags/Tmain/nested-subparsers.d/event.ctags`:
 
 ```
 --langdef=Event{base=C}
