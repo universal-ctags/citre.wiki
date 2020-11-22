@@ -32,7 +32,7 @@ We have more examples. [lw_oopc](https://github.com/Akagi201/lw_oopc) is a set o
 
 A ctags frontend needs to work well with such usage, and this contradicts with being intelligent. For example, when filling the arguments of a function, we could check it's signature, and only provides variables and functions that has the "right" type for auto-completion, but what if the user wants to put an "event" here (which is some variable with the proper type under the hood)? The signature won't tell you about this usage. Similar difficulties happen more with DSL-heavier codes.
 
-What we need to put in mind is: When a user defines a new kind for some code, they expects to auto-complete it when needed, *without further configuration*, or they will be disappointed with Citre. The same for finding definitions: If we judge the kind of the thing under point, based on its context, we will miss the situation where it's a user-defined kind of thing.
+What we need to put in mind is: When a user defines a new kind for some code, they expects to auto-complete it when needed, *without further configuration*, or they will be mad at Citre, like "I've spent my time hacking ctags to tag a new kind, and Citre just throw those tags away?". The same for finding definitions: If we judge the kind of the thing under point, based on its context, we will miss the situation where it's a user-defined kind of thing.
 
 ## Ctags works for multi-language projects
 
