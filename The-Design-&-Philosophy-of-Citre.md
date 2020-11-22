@@ -1,12 +1,10 @@
-# The Design & Philosophy of Citre
-
-## The goal of Citre
+# The goal of Citre
 
 Citre tries to become the most advanced ctags frontend for text editor, and I think this is very likely to come true.
 
 Nowdays there are "intelligent" code analyzing tools, and ctags is considered to be an old technology. But as we'll discuss below, ctags actually has many strengths over those modern tools. Citre will be designed to give full play to them.
 
-## Ctags: Intelligence vs. Fuzzy
+# Ctags: Intelligence vs. Fuzzy
 
 There are 2 kinds of source code indexing tools. Some tries to be intelligent. They can "understand" the code (e.g. they can get the AST), so they do things accurately (e.g. auto-complete the methods of the correct class). Typical examples include rtags and language servers.
 
@@ -54,7 +52,7 @@ I'd like to look into these to understand multi-language programming more:
 - [Nim Backend Integrationn](https://nim-lang.org/docs/backends.html)
 - The HTML/CSS/JavaScript thing.
 
-## The UI design: filter by user is the right way
+# The UI design: filter by user is the right way
 
 So basically, we give up understanding the code by context, as it contradicts with the strengths of ctags, which is discussed above. Rather, I want to take this approach, for both auto-completion and finding definitions:
 
@@ -63,7 +61,7 @@ So basically, we give up understanding the code by context, as it contradicts wi
 
 1 is required by the nature of ctags, and 2 is necessary for offering a small amount of tags to complete with or jump to. In other words, *logically, this is what a "ctags frontend done right" should be*.
 
-### Filtering by Citre
+## Filtering by Citre
 
 For auto-completion, I think it's safe to restrict the scope of languages. For example, we can filter C/C++ tags when completing C code (since the header files are counted as C++ codes). Multi-language programming shouldn't be a problem since even in this situation, all symbols you need should exist at least in a wrapper written in current language..
 
@@ -78,7 +76,7 @@ Even with user-defined kinds, the scope rule of a language wouldn't change. So t
 
 For finding definitions, considering the requirement of multi-language programming, I think the only thing we can do is matching the tag name. This won't be too bad since even in languages with namespace and supporting polymorphism, it's not likely that a symbol will be defined for a hundred times. And, don't forget we could sort other than filter. We could make a guess of what the user may want (preferably using the language+scope rules discussed above, to reduce the work amount of supporting a language), but then we just put them on top of the list, rather than deprecate other results.
 
-### Filtering by the user
+## Filtering by the user
 
 Then the results could be further filtered by user input. Here's an example I have in mind:
 
