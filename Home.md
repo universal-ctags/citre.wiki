@@ -1,1 +1,1 @@
-Nothing here (yet)
+Citre users, please write down your favorite Citre config & tricks in the wiki!
