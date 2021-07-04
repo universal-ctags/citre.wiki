@@ -17,7 +17,7 @@ Below is a command that tries `citre-jump` first, and when fail, falllback to xr
 
 For those who are using `Citre` with other tools (imenu, grep...):
 
-```
+``` elisp
 (defun my--push-point-to-xref-marker-stack (&rest r)
   (xref-push-marker-stack (point-marker)))
 (dolist (func '(find-function
