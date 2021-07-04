@@ -12,3 +12,23 @@ Below is a command that tries `citre-jump` first, and when fail, falllback to xr
       (citre-jump)
     (error (call-interactively #'xref-find-definitions))))
 ```
+
+## Jump back enhancement
+
+For those who are using `Citre` with other tools (imenu, grep...):
+
+```
+(defun my--push-point-to-xref-marker-stack (&rest r)
+  (xref-push-marker-stack (point-marker)))
+(dolist (func '(find-function
+                counsel-imenu
+                helm-imenu
+                projectile-grep
+                helm-grep-ag
+                counsel-rg
+                lsp-ivy-workspace-symbol
+                citre-jump))
+  (advice-add func :before 'my--push-point-to-xref-marker-stack))
+```
+
+You can *jump back* with any of them using `M-,`.
