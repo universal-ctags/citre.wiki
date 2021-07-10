@@ -43,11 +43,11 @@ This is a `completion-at-point-function` that tries lsp first, and if no complet
 (add-hook 'citre-mode-hook #'enable-lsp-citre-capf-backend)
 ```
 
-If you use `company`, you can make a "combined backends" that returns both results from lsp and Citre:
+If you use `company`, you can write a company backend for Citre, then make a "combined backend" that returns both results from lsp (by `company-capf`) and Citre (Thanks [@yyjjl](https://emacs-china.org/u/yyjjl/summary) for the tip!):
 
 ```elisp
 (defun company-citre (-command &optional -arg &rest _ignored)
-  "Completion backend of for citre.  Execute COMMAND with ARG and IGNORED."
+  "Completion backend of Citre.  Execute COMMAND with ARG and IGNORED."
   (interactive (list 'interactive))
   (cl-case -command
     (interactive (company-begin-backend 'company-citre))
@@ -60,5 +60,3 @@ If you use `company`, you can make a "combined backends" that returns both resul
 
 (setq company-backends '((company-capf company-citre :with company-yasnippet :separate)))
 ```
-
-Thanks [@yyjjl](https://emacs-china.org/u/yyjjl/summary) for the tip!
