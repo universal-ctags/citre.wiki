@@ -19,3 +19,26 @@ The below advice makes Citre come to rescue when enabled xref backends can't fin
             (funcall fetcher))
           (funcall citre-fetcher)))))
 ```
+
+## Combine completions from Citre and lsp
+
+This is a `completion-at-point-function` that tries lsp first, and if no completions are given, try Citre.
+
+```elisp
+(defun lsp-citre-capf-function ()
+  "A capf backend that tries lsp first, then Citre."
+  (let ((lsp-result (lsp-completion-at-point)))
+    (if (and lsp-result
+             (try-completion
+              (buffer-substring (nth 0 lsp-result)
+                                (nth 1 lsp-result))
+              (nth 2 lsp-result)))
+        lsp-result
+      (citre-completion-at-point))))
+
+(defun enable-lsp-citre-capf-backend ()
+  "Enable the lsp + Citre capf backend in current buffer."
+  (add-hook 'completion-at-point-functions #'lsp-citre-capf-function nil t))
+
+(add-hook 'citre-mode-hook #'enable-lsp-citre-capf-backend)
+```
