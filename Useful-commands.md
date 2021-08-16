@@ -10,7 +10,8 @@ Below is a command that tries `citre-jump` first, and when fail, falllback to xr
   (interactive)
   (condition-case _
       (citre-jump)
-    (error (call-interactively #'xref-find-definitions))))
+    (error (let* ((xref-prompt-for-identifier nil))
+             (call-interactively #'xref-find-definitions)))))
 ```
 
 ## Jump back enhancement
