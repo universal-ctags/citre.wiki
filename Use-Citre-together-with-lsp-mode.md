@@ -20,6 +20,8 @@ The below advice makes Citre come to rescue when enabled xref backends can't fin
           (funcall citre-fetcher)))))
 ```
 
+This requires [lexical binding](https://www.gnu.org/software/emacs/manual/html_node/elisp/Lexical-Binding.html) to work.
+
 ## Combine completions from Citre and lsp
 
 This is a `completion-at-point-function` that tries lsp first, and if no completions are given, try Citre.
