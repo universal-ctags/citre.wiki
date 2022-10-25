@@ -45,20 +45,48 @@ This is a `completion-at-point-function` that tries lsp first, and if no complet
 (add-hook 'citre-mode-hook #'enable-lsp-citre-capf-backend)
 ```
 
-If you use `company`, you can write a company backend for Citre, then make a "combined backend" that returns both results from lsp (by `company-capf`) and Citre (Thanks [@yyjjl](https://emacs-china.org/u/yyjjl/summary) for the tip!):
+If you use `company`, you can create a company backend from a Citre completion backend, then make a "combined backend" that returns both results from lsp and Citre (Thanks [@yyjjl](https://emacs-china.org/u/yyjjl/summary) for the tip!).
+
+Here's a macro that translates a Citre completion backend to a company backend:
 
 ```elisp
-(defun company-citre (-command &optional -arg &rest _ignored)
-  "Completion backend of Citre.  Execute COMMAND with ARG and IGNORED."
-  (interactive (list 'interactive))
-  (cl-case -command
-    (interactive (company-begin-backend 'company-citre))
-    (prefix (and (bound-and-true-p citre-mode)
-                 (or (citre-get-symbol) 'stop)))
-    (meta (citre-get-property 'signature -arg))
-    (annotation (citre-capf--get-annotation -arg))
-    (candidates (all-completions -arg (citre-capf--get-collection -arg)))
-    (ignore-case (not citre-completion-case-sensitive))))
+(defmacro citre-backend-to-company-backend (backend)
+  "Create a company backend from Citre completion backend BACKEND.
+The result is a company backend called
+`company-citre-<backend>' (like `company-citre-tags') and can be
+used in `company-backends'."
+  (let ((backend-name (intern (concat "company-citre-" (symbol-name backend))))
+        (docstring (concat "`company-mode' backend from the `"
+                           (symbol-name backend)
+                           "' Citre backend.\n"
+                           "`citre-mode' needs to be enabled to use this.")))
+    `(defun ,backend-name (command &optional arg &rest ignored)
+       ,docstring
+       (pcase command
+         ('interactive (company-begin-backend ',backend-name))
+         ('prefix (and (bound-and-true-p citre-mode)
+                       (citre-backend-usable-p ',backend)
+                       ;; We shouldn't use this as it's defined for getting
+                       ;; definitions/references.  But the Citre completion
+                       ;; backend design is not fully compliant with company's
+                       ;; design so there's no simple "right" solution, and this
+                       ;; works for tags/global backends.
+                       (or (citre-get-symbol-at-point-for-backend ',backend)
+                           'stop)))
+         ('meta (citre-get-property 'signature arg))
+         ('annotation (citre-get-property 'annotation arg))
+         ('candidates (let ((citre-completion-backends '(,backend)))
+                        (all-completions arg (nth 2 (citre-completion-at-point)))))))))
+```
 
-(setq company-backends '((company-capf company-citre :with company-yasnippet :separate)))
+Now let's create `company-citre-tags` and `company-citre-global` backends, and make a combined backend of them and `company-capf`, which is used by `lsp-mode`:
+
+```elisp
+(citre-backend-to-company-backend tags)
+(citre-backend-to-company-backend global)
+(setq company-backends '((company-capf
+                          company-citre-tags
+                          company-citre-global
+                          :with company-yasnippet
+                          :separate)))
 ```
