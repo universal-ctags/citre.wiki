@@ -55,7 +55,7 @@ Alternatively, if you are using [cape](https://github.com/minad/cape), you can m
 (add-hook 'eglot-managed-mode-hook
   (defun my-toggle-citre-eglot-capf ()
     (if (eglot-managed-p)
-      (add-to-list 'completion-at-point-functions #'my-eglot-citre-capf))
+      (add-to-list 'completion-at-point-functions #'my-eglot-citre-capf))))
 
 
 ```
