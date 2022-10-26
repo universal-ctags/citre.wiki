@@ -22,7 +22,7 @@ The below advice makes Citre come to rescue when enabled xref backends can't fin
 
 This requires [lexical binding](https://www.gnu.org/software/emacs/manual/html_node/elisp/Lexical-Binding.html) to work.
 
-## Combine completions from Citre and lsp
+## Combine completions from Citre and lsp/eglot
 
 This is a `completion-at-point-function` that tries lsp first, and if no completions are given, try Citre.
 
@@ -43,6 +43,21 @@ This is a `completion-at-point-function` that tries lsp first, and if no complet
   (add-hook 'completion-at-point-functions #'lsp-citre-capf-function nil t))
 
 (add-hook 'citre-mode-hook #'enable-lsp-citre-capf-backend)
+```
+
+Alternatively, if you are using [cape](https://github.com/minad/cape), you can merge the completion candidates from lsp and citre into one capf, the following is a example of merging citre completion at point function and eglot completion at point function together:
+
+```elisp
+
+(defalias #'my-eglot-citre-capf
+  (cape-super-capf #'eglot-completion-at-point #'citre-completion-at-point))
+
+(add-hook 'eglot-managed-mode-hook
+  (defun my-toggle-citre-eglot-capf ()
+    (if (eglot-managed-p)
+      (add-to-list 'completion-at-point-functions #'my-eglot-citre-capf))
+
+
 ```
 
 If you use `company`, you can create a company backend from a Citre completion backend, then make a "combined backend" that returns both results from lsp and Citre (Thanks [@yyjjl](https://emacs-china.org/u/yyjjl/summary) for the tip!).
