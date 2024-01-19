@@ -33,3 +33,11 @@ For those who are using `Citre` with other tools (imenu, grep...):
 ```
 
 You can *jump back* with any of them using `M-,`.
+
+Or for those who are using citre with evil-mode:
+
+```elisp
+(evil-add-command-properties #'citre-jump :jump t)
+```
+
+Now you can *jump back* with `C-o`.
