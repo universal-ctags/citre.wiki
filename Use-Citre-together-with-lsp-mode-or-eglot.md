@@ -6,6 +6,8 @@ I (@AmaiKinono) myself is not a `lsp-mode` user. The below tricks are invented b
 
 ## Use Citre xref backend as a fallback
 
+*Note:* Citre now contains an eglot backend, and tags/global are used as its fallback. For eglot users, the following hack is no longer needed. And for lsp-mode users, you could use `citre-xref-backend-to-citre-backend` to create a Citre backend from lsp-mode's xref backend, so the following hack is also not needed.
+
 The below advice makes Citre come to rescue when enabled xref backends can't find a definition. So, when you enable the lsp backend, this tries lsp first, then use Citre.
 
 ``` elisp
