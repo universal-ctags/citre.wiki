@@ -83,12 +83,7 @@ used in `company-backends'."
          ('interactive (company-begin-backend ',backend-name))
          ('prefix (and (bound-and-true-p citre-mode)
                        (citre-backend-usable-p ',backend)
-                       ;; We shouldn't use this as it's defined for getting
-                       ;; definitions/references.  But the Citre completion
-                       ;; backend design is not fully compliant with company's
-                       ;; design so there's no simple "right" solution, and this
-                       ;; works for tags/global backends.
-                       (or (citre-get-symbol-at-point-for-backend ',backend)
+                       (or (citre-tags-get-symbol)
                            'stop)))
          ('meta (citre-get-property 'signature arg))
          ('annotation (citre-get-property 'annotation arg))
